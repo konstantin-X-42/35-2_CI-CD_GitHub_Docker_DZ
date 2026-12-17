@@ -302,3 +302,12 @@ docker-compose up --build
 
 #### 35.2 устанавливаем WSGI-сервер Gunicorn для продакшен-запуска Django в Docker
 poetry add gunicorn
+
+#### 35.2 добавляем линтер flake8 в dev-зависимости проекта
+poetry add --group dev flake8
+
+#### 35.2 запускаем проверку стиля кода линтером flake8
+poetry run flake8
+
+#### 35.2 запускаем тесты Django для проверки перед настройкой CI/CD
+poetry run python manage.py test
