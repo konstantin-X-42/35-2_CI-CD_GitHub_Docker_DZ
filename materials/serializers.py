@@ -18,7 +18,7 @@ class LessonSerializer(serializers.ModelSerializer):
 class CourseSerializer(serializers.ModelSerializer):
     # 30.2 создаем вычисляемое поле для вывода количества уроков в курсе через SerializerMethodField
     lessons_count = serializers.SerializerMethodField()
-    # 30.2 добавляем вложенный сериализатор для вывода списка всех уроков, связанных с курсом через related_name='lessons'
+    # 30.2 добавляем вложенный сериализатор для вывода списка уроков, связанных с курсом через related_name='lessons'
     lessons = LessonSerializer(many=True, read_only=True)
     # 32.1 добавляем вычисляемое поле для отображения статуса подписки текущего пользователя на курс
     is_subscribed = serializers.SerializerMethodField()
@@ -40,4 +40,3 @@ class CourseSerializer(serializers.ModelSerializer):
         if request and request.user.is_authenticated:
             return Subscription.objects.filter(user=request.user, course=obj).exists()
         return False
-

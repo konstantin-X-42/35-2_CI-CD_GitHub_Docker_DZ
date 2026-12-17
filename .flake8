@@ -1,0 +1,4 @@
+# 35.2 конфигурация линтера flake8 для автоматической проверки кода в CI/CD
+[flake8]
+max-line-length = 120
+exclude = .git,__pycache__,migrations,.venv,venv,staticfiles,env

@@ -107,22 +107,10 @@ DATABASES = {
         'USER': os.getenv('POSTGRES_USER'),
         'PASSWORD': os.getenv('POSTGRES_PASSWORD'),
         'HOST': os.getenv('POSTGRES_HOST'),
-        'PORT': os.getenv('POSTGRES_PORT', '5432'), # внутри своей сети Docker Compose всегда слушает стандартный порт 5432
+        # внутри своей сети Docker Compose всегда слушает стандартный порт 5432
+        'PORT': os.getenv('POSTGRES_PORT', '5432'),
     }
 }
-
-
-
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.postgresql',
-#         'NAME': '30-1_Django_DZ',
-#         'USER': 'postgres',
-#         'PASSWORD': '16011984',
-#         'HOST': 'localhost',
-#         'PORT': '5433',
-#     }
-# }
 
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -153,7 +141,6 @@ USE_TZ = True
 # 35.2 указываем URL и директорию для сбора всех статических файлов проекта (для Nginx)
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-
 
 
 MAILERS = {
@@ -196,7 +183,7 @@ CELERY_TIMEZONE = TIME_ZONE
 # 33 настраиваем хранение расписания периодических задач celery-beat в базе данных Django
 CELERY_BEAT_SCHEDULER = 'django_celery_beat.schedulers:DatabaseScheduler'
 
-# 33 расписание периодических задач для планировщика celery-beat (ежедневная проверка неактивных пользователей) Задание 3
+# 33 расписание периодических задач для планировщика celery-beat (ежед-ая проверка неактивных пользователей) Задание 3
 CELERY_BEAT_SCHEDULE = {
     'deactivate-inactive-users-daily': {
         'task': 'users.tasks.deactivate_inactive_users',

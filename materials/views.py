@@ -139,7 +139,10 @@ class SubscriptionAPIView(APIView):
     # 32.2 вручную описываем тело запроса, возможные ответы и ошибки для документации Swagger
     @swagger_auto_schema(
         operation_summary='Управление подпиской на курс',
-        operation_description='Добавляет подписку текущего пользователя на курс, если её нет, или удаляет существующую.',
+        operation_description=(
+                'Добавляет подписку текущего пользователя на курс, '
+                'если её нет, или удаляет существующую.'
+        ),
         request_body=openapi.Schema(
             type=openapi.TYPE_OBJECT,
             required=['course_id'],
