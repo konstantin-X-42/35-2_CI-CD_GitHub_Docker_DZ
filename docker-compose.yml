@@ -29,17 +29,20 @@ services:
       timeout: 5s
       retries: 5
 
-  # 34.2 основной сервис веб-приложения Django REST Framework
+  # 35.2 основной сервис веб-приложения Django REST Framework на WSGI-сервере Gunicorn
   web:
     build: .
     restart: unless-stopped
     command: >
       sh -c "python manage.py migrate &&
-             python manage.py runserver 0.0.0.0:8000"
+             python manage.py collectstatic --noinput &&
+             gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3"
     volumes:
-      - .:/app
+      - static_volume:/app/staticfiles
+      - media_volume:/app/media
     ports:
-      - "8000:8000"
+      # 35.2 пробрасываем порт 8000 только на localhost сервера для безопасного проксирования через Nginx
+      - "127.0.0.1:8000:8000"
     env_file:
       - .env
     depends_on:
@@ -53,8 +56,6 @@ services:
     build: .
     restart: unless-stopped
     command: celery -A config worker -l INFO
-    volumes:
-      - .:/app
     env_file:
       - .env
     depends_on:
@@ -68,8 +69,6 @@ services:
     build: .
     restart: unless-stopped
     command: celery -A config beat -l INFO
-    volumes:
-      - .:/app
     env_file:
       - .env
     depends_on:
@@ -78,7 +77,9 @@ services:
       redis:
         condition: service_healthy
 
-# 34.2 именованные тома для сохранности данных PostgreSQL и Redis
+# 35.2 именованные тома для сохранности данных БД, Redis, статики и медиафайлов
 volumes:
   postgres_data:
   redis_data:
+  static_volume:
+  media_volume:
