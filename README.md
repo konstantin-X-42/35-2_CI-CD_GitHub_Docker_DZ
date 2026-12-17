@@ -299,3 +299,6 @@ Ctrl + C
 
 #### 34.2 docker сборка и запуск
 docker-compose up --build
+
+#### 35.2 устанавливаем WSGI-сервер Gunicorn для продакшен-запуска Django в Docker
+poetry add gunicorn
