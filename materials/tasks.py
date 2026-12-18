@@ -21,7 +21,10 @@ def send_course_update_email(course_id):
     if recipient_list:
         send_mail(
             subject=f'Обновление курса «{course.title}»',
-            message=f'Здравствуйте! Материалы курса «{course.title}» были обновлены. Зайдите на платформу, чтобы ознакомиться с изменениями.',
+            message=(
+                f'Здравствуйте! Материалы курса «{course.title}» были обновлены. '
+                'Зайдите на платформу, чтобы ознакомиться с изменениями.'
+            ),
             from_email=settings.DEFAULT_FROM_EMAIL,
             recipient_list=recipient_list,
             fail_silently=False,

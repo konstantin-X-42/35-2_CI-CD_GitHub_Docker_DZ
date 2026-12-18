@@ -200,4 +200,3 @@ class CourseTestCase(APITestCase):
         self.moder = User.objects.create(email='course_moder@test.ru')
         self.moder.groups.add(self.moder_group)
         self.other_user = User.objects.create(email='course_other@test.ru')
-

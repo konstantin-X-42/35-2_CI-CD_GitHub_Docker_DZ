@@ -4,7 +4,7 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 # 30.2 импортируем бэкенды для фильтрации по полям и сортировки результатов
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import OrderingFilter
-# 32.2 импортируем APIView, Response, status и декоратор swagger_auto_schema для эндпоинта проверки статуса Stripe (доп.з)
+# 32.2 импорт-ем APIView, Response, status и декор-ор swagger_auto_schema для эндпоинта проверки статуса Stripe (доп.з)
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
@@ -120,7 +120,10 @@ class PaymentStatusAPIView(APIView):
     # 32.2 вручную описываем параметр пути session_id, возможные ответы и ошибки для Swagger / ReDoc
     @swagger_auto_schema(
         operation_summary='Проверка статуса платежа в Stripe',
-        operation_description='Получает актуальные данные и статус оплаты сессии Stripe по её идентификатору session_id.',
+        operation_description=(
+                'Получает актуальные данные и '
+                'статус оплаты сессии Stripe по её идентификатору session_id.'
+        ),
         manual_parameters=[
             openapi.Parameter(
                 'session_id',
